@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twins of the Lantern Market — a spot-the-difference hunt</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #120b22;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Verdana, Geneva, sans-serif;
+  }
+  canvas {
+    display: block;
+    /* Fit the fixed 1280x720 stage into any window, keeping 16:9. */
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720" aria-label="Twins of the Lantern Market game canvas"></canvas>
+<!-- Classic scripts in dependency order (not ES modules) so the game
+     plays offline straight from a file:// URL with no server. -->
+<script src="./src/config.js"></script>
+<script src="./src/random.js"></script>
+<script src="./src/differences.js"></script>
+<script src="./src/scenes.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/input.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
